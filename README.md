@@ -51,6 +51,21 @@ return {
     end,
 }
 ```
+## Updating
+### Plugins
+For convenience there are two user commands for updating the actual plugin
+state. Each is just a thin wrapper around a `vim.pack` function:
+1. `YapUpdate`: Runs `vim.pack.update()`. This will show you changes in each
+   plugin, if there are any. `:wq` the buffer to keep them, `:q` it to discard
+   them.
+2. `YapSync`: This also runs `vim.pack.update()`, but instead of fetching new
+   releases, it forces the local plugin state to match the lockfile. This is
+   useful for synchronising mult-host configurations. Unlike `YapUpdate`, this
+   **does not** ask for confirmation.
+
+### YAP
+To update yap itself, curl the latest version of the file again. I will try not
+to make breaking changes, but ultimately this is a tool intended for me.
 
 ## Licensing
 The single source code file of yap is dual-licensed under GPL-3.0-or-later OR
